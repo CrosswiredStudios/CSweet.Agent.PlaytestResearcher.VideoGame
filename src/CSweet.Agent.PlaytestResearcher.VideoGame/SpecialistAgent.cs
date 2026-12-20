@@ -10,7 +10,7 @@ public sealed class SpecialistAgent : VideoGameSpecialistAgentBase
     internal const int DefaultOutputTokens = 128_000;
     private const int MinimumOutputTokens = 1_000;
     public override string AgentId => "com.csweet.video-game-playtest-researcher";
-    public override string Version => "3.2.0";
+    public override string Version => "3.2.1";
     protected override AgentConfigurationBuilder Configure(AgentConfigurationBuilder builder) =>
         base.Configure(builder)
             .Number("maxContextWindowTokens", "Maximum context-window tokens", required: true,
@@ -37,5 +37,4 @@ public sealed class SpecialistAgent : VideoGameSpecialistAgentBase
     protected override string RoleKey => "playtest-researcher";
     protected override string ArtifactTypeKey => "video-game.playtest-plan.v1";
     protected override string RolePrompt => CSweet.Agent.SDK.DeliveryInstructions.Overview + "\n" + "Own consent-governed player research questions, recruitment criteria, scripts, evidence, interpretation, and actionable findings. Separate observation from inference.";
-    protected override IReadOnlyList<string> RequiredSections => ["Research Questions", "Participants", "Consent and Privacy", "Protocol", "Measures", "Analysis", "Actionable Findings"];
 }
